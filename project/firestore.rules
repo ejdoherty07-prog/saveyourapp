@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    /**
+     * Helper: Check if the user is logged in.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Helper: Check if the authenticated user's UID matches the ID in the path.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * User-Specific Data
+     * 
+     * All data related to a user (profile, goals, transactions, streaks)
+     * is nested under their unique user ID path for maximum security.
+     */
+    match /users/{userId} {
+      // Users can only access their own profile and all nested data.
+      allow read, write: if isOwner(userId);
+
+      match /{allPaths=**} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    /**
+     * Collection Group: Transactions
+     * 
+     * Required for the 'Ledger' page which queries all transactions across goals.
+     * Ensures users can only query documents where they are the owner.
+     */
+    match /{path=**}/transactions/{transactionId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    /**
+     * Global Badge Definitions
+     * 
+     * These are read-only for authenticated users.
+     * Prevents users from manipulating system-wide achievement definitions.
+     */
+    match /badges/{badgeId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+  }
+}

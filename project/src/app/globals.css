@@ -1,0 +1,85 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Premium Green & White System - Launch Ready */
+    --background: 120 10% 100%; /* #FFFFFF */
+    --foreground: 222 47% 11%; /* #111827 */
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    --primary: 123 46% 34%; /* #2E7D32 - Deep Trust Green */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 122 39% 49%; /* #4CAF50 - Fresh Growth Green */
+    --secondary-foreground: 0 0% 100%;
+    
+    --muted: 120 10% 97%; /* #F7F9F7 - Clean Light Base */
+    --muted-foreground: 215 16% 47%; /* #6B7280 */
+    
+    --accent: 125 39% 74%; /* #A5D6A7 - Soft Accent */
+    --accent-foreground: 123 46% 20%;
+    
+    --gold: 39 49% 56%; /* #C5A059 - Premium Reward Gold */
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+    
+    --border: 120 10% 92%;
+    --input: 120 10% 92%;
+    --ring: 123 46% 34%;
+    
+    --radius: 1.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/20 selection:text-primary;
+    /* Prevent rubber-banding on iOS for a native app feel */
+    overscroll-behavior-y: none;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/80 backdrop-blur-2xl border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.06)];
+  }
+  .card-shadow {
+    @apply shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.06)] transition-all duration-500 ease-in-out;
+  }
+  .glow-primary {
+    box-shadow: 0 0 60px -15px hsla(var(--primary), 0.12);
+  }
+  .glow-gold {
+    box-shadow: 0 0 60px -15px hsla(39, 49%, 56%, 0.12);
+  }
+  .animate-float {
+    animation: float 8s ease-in-out infinite;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(0.5deg); }
+}
+
+.font-headline {
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}

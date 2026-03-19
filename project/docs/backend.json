@@ -1,0 +1,371 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Stores core profile information for each user of the application, linked to their authentication identity.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity, corresponding to the Firebase Authentication user ID (UID)."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's primary email address, primarily for display and communication purposes, linked to their Firebase Authentication account.",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's preferred display name within the application."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the user profile was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the user profile was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavingsGoal": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SavingsGoal",
+      "type": "object",
+      "description": "Represents a user-defined savings objective with a target amount, current progress, and optional deadline.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the SavingsGoal entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile this savings goal belongs to. (Relationship: UserProfile 1:N SavingsGoal)"
+        },
+        "name": {
+          "type": "string",
+          "description": "A descriptive name for the savings goal (e.g., 'New Car', 'Vacation Fund')."
+        },
+        "targetAmount": {
+          "type": "number",
+          "description": "The total monetary amount the user aims to save for this goal."
+        },
+        "currentAmount": {
+          "type": "number",
+          "description": "The current monetary amount saved towards this goal."
+        },
+        "icon": {
+          "type": "string",
+          "description": "An identifier or reference to the icon chosen by the user to represent this goal."
+        },
+        "deadline": {
+          "type": "string",
+          "description": "An optional date by which the user aims to achieve the goal.",
+          "format": "date-time"
+        },
+        "isRainyDayFund": {
+          "type": "boolean",
+          "description": "A flag indicating if this goal is the special, automatically initialized 'Rainy Day Fund'."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the savings goal was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the savings goal was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "targetAmount",
+        "currentAmount",
+        "icon",
+        "isRainyDayFund",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Transaction",
+      "type": "object",
+      "description": "Records individual savings contributions or withdrawals made by a user towards a specific goal.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Transaction entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who initiated this transaction. (Relationship: UserProfile 1:N Transaction)"
+        },
+        "goalId": {
+          "type": "string",
+          "description": "Reference to the SavingsGoal this transaction is associated with. (Relationship: SavingsGoal 1:N Transaction)"
+        },
+        "amount": {
+          "type": "number",
+          "description": "The monetary amount of the transaction."
+        },
+        "transactionDate": {
+          "type": "string",
+          "description": "Timestamp when the transaction occurred.",
+          "format": "date-time"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of transaction (e.g., 'deposit', 'withdrawal')."
+        },
+        "description": {
+          "type": "string",
+          "description": "An optional description or note for the transaction."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "goalId",
+        "amount",
+        "transactionDate",
+        "type"
+      ]
+    },
+    "Badge": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Badge",
+      "type": "object",
+      "description": "Defines the characteristics of an achievement badge that users can earn within the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Badge entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the badge (e.g., 'First Deposit', 'Goal Achiever')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief explanation of how to earn the badge and what it represents."
+        },
+        "icon": {
+          "type": "string",
+          "description": "An identifier or reference to the icon image for this badge."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "icon"
+      ]
+    },
+    "UserBadge": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserBadge",
+      "type": "object",
+      "description": "Links a UserProfile to a Badge they have earned, along with the date of achievement.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserBadge entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who earned this badge. (Relationship: UserProfile 1:N UserBadge)"
+        },
+        "badgeId": {
+          "type": "string",
+          "description": "Reference to the Badge that was earned. (Relationship: Badge 1:N UserBadge)"
+        },
+        "earnedDate": {
+          "type": "string",
+          "description": "Timestamp when the user earned this badge.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "badgeId",
+        "earnedDate"
+      ]
+    },
+    "UserStreak": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserStreak",
+      "type": "object",
+      "description": "Tracks a user's current and longest savings streaks for gamification purposes.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserStreak entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile this streak data belongs to. (Relationship: UserProfile 1:1 UserStreak)"
+        },
+        "currentStreakCount": {
+          "type": "number",
+          "description": "The current number of consecutive days the user has made a savings activity."
+        },
+        "lastSavingsDate": {
+          "type": "string",
+          "description": "The date of the last recorded savings activity, used to maintain or break streaks. Can be null if no recent savings activity or streak is broken.",
+          "format": "date-time"
+        },
+        "longestStreakCount": {
+          "type": "number",
+          "description": "The longest streak of consecutive savings days ever achieved by the user."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "currentStreakCount",
+        "longestStreakCount"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores core profile information for each user. The document ID matches the Firebase Authentication UID. Includes denormalized 'id' field matching the document ID and path 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique Firebase Authentication UID of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/savingsGoals/{goalId}",
+        "definition": {
+          "entityName": "SavingsGoal",
+          "schema": {
+            "$ref": "#/backend/entities/SavingsGoal"
+          },
+          "description": "User-defined savings objectives. Each goal document includes a 'userId' field that must match the parent path's '{userId}' for strong authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique Firebase Authentication UID of the user who owns this savings goal."
+            },
+            {
+              "name": "goalId",
+              "description": "The unique identifier for the savings goal."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/savingsGoals/{goalId}/transactions/{transactionId}",
+        "definition": {
+          "entityName": "Transaction",
+          "schema": {
+            "$ref": "#/backend/entities/Transaction"
+          },
+          "description": "Records individual savings contributions or withdrawals for a specific goal. Each transaction document includes 'userId' and 'goalId' fields that must match their respective parent path segments for strong authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique Firebase Authentication UID of the user who made this transaction."
+            },
+            {
+              "name": "goalId",
+              "description": "The unique identifier for the savings goal this transaction is associated with."
+            },
+            {
+              "name": "transactionId",
+              "description": "The unique identifier for the transaction."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/badges/{badgeId}",
+        "definition": {
+          "entityName": "Badge",
+          "schema": {
+            "$ref": "#/backend/entities/Badge"
+          },
+          "description": "Defines the global characteristics of an achievement badge. These are system-managed and typically read-only for all authenticated users.",
+          "params": [
+            {
+              "name": "badgeId",
+              "description": "The unique identifier for the badge definition."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/userBadges/{userBadgeId}",
+        "definition": {
+          "entityName": "UserBadge",
+          "schema": {
+            "$ref": "#/backend/entities/UserBadge"
+          },
+          "description": "Links a user to a badge they have earned. Each user badge document includes a 'userId' field that must match the parent path's '{userId}' for strong authorization independence. Creation is typically system-driven.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique Firebase Authentication UID of the user who earned this badge."
+            },
+            {
+              "name": "userBadgeId",
+              "description": "The unique identifier for the instance of the earned badge for this user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/userStreaks/{userStreakId}",
+        "definition": {
+          "entityName": "UserStreak",
+          "schema": {
+            "$ref": "#/backend/entities/UserStreak"
+          },
+          "description": "Tracks a user's savings streaks for gamification. As a 1:1 relationship, 'userStreakId' will typically be the same as 'userId' or a fixed string (e.g., 'mainStreak'). Each document includes a 'userId' field that must match the parent path's '{userId}' for strong authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique Firebase Authentication UID of the user this streak data belongs to."
+            },
+            {
+              "name": "userStreakId",
+              "description": "The unique identifier for the user's streak data (e.g., 'mainStreak' or the user's UID for a singleton record)."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure for the SaveYour app is designed with a strong emphasis on security, scalability, and debuggability, adhering to the provided core design principles and strategy mandates. Central to this design is the strict segregation of data based on ownership and access patterns, combined with strategic denormalization.\n\n**Central Principles Applied:**\n1.  **Hierarchical Path-Based Ownership:** All user-specific data (UserProfile, SavingsGoal, Transaction, UserBadge, UserStreak) is organized under a `/users/{userId}` top-level collection. This creates a clear, secure boundary for user-owned data, making access control straightforward based on the authenticated user's ID (`request.auth.uid`). This consistently applies the mandate for hierarchical paths for user-owned data (C.2 & C.3).\n2.  **Structural Segregation:** Data with different security postures is segregated into distinct collections. For instance, global `Badge` definitions, which are read-only for all users, reside in a top-level `/badges` collection, separate from user-specific `UserBadge` instances. This ensures all documents within a collection share the same security requirements (Mandate B).\n\n**Authorization Independence (CRITICAL):**\nThis design achieves Authorization Independence by explicitly denormalizing the `userId` (owner's ID) into *every document* within the subcollections that belong to a user (Mandate A). For example, each `SavingsGoal` document under `/users/{userId}/savingsGoals/{goalId}` will contain a `userId` field that matches the `userId` from its parent path. Similarly, `Transaction`, `UserBadge`, and `UserStreak` documents will also include their respective `userId` fields. Firestore security rules can then perform atomic authorization checks purely by comparing `request.auth.uid` with the `userId` in the path (e.g., `match /users/{userId}/... { allow read, write: if request.auth.uid == userId; }`) AND, for write operations, verifying `resource.data.userId == userId`. This eliminates the need for expensive and non-atomic `get()` calls to parent documents to determine ownership or permissions, greatly simplifying rules and improving performance and reliability for batch and transaction operations.\n\n**QAPs (Rules are not Filters):**\n The structure inherently supports Query-As-Permissions (QAPs) by ensuring that `list` operations are always secure. For user-owned data, any query to a subcollection like `/users/{userId}/savingsGoals` automatically restricts results to documents owned by the authenticated user whose `uid` matches the `{userId}` wildcard in the path. Since the path itself enforces the user context, the rules do not need to filter results based on document content, ensuring that only data the user is authorized to see is ever returned. For global data like `Badge` definitions (`/badges/{badgeId}`), the collection is designed to be globally readable by authenticated users. A `list` query on `/badges` is secure because all documents in this collection are intended to be accessible to all authorized users.\n\n**Invariants and Consistency:**\n*   **Ownership:** Explicit `userId` fields in documents and path-based ownership (`/users/{userId}/...`) ensure clear data ownership.\n*   **Predictable Schema:** Standardized field names (e.g., `id`, `userId`, `createdAt`, `updatedAt`) and descriptive wildcards (e.g., `{userId}`, `{goalId}`) promote consistency (Mandate D.2, D.3).\n*   **Radical Consistency:** The use of hierarchical paths for user-owned data is consistently applied across `SavingsGoal`, `Transaction`, `UserBadge`, and `UserStreak` entities.\n\nThis robust design provides a clear foundation for implementing secure, scalable, and easily debuggable Firestore security rules. Please note that the user's request for Firebase initialization, authentication setup, environment variables, and error-free running are implementation details for the client-side application and are outside the scope of Firestore data structure design."
+  }
+}

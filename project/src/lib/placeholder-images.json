@@ -1,0 +1,34 @@
+{
+  "placeholderImages": [
+    {
+      "id": "app-hero",
+      "description": "A beautiful tropical beach vacation scene",
+      "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200",
+      "imageHint": "beach vacation"
+    },
+    {
+      "id": "feature-dashboard",
+      "description": "Minimalist smartphone on a clean surface",
+      "imageUrl": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200",
+      "imageHint": "iphone smartphone"
+    },
+    {
+      "id": "badge-first-deposit",
+      "description": "First deposit badge icon",
+      "imageUrl": "https://picsum.photos/seed/badge1/200/200",
+      "imageHint": "achievement badge"
+    },
+    {
+      "id": "badge-streak",
+      "description": "Savings streak badge icon",
+      "imageUrl": "https://picsum.photos/seed/badge2/200/200",
+      "imageHint": "fire achievement"
+    },
+    {
+      "id": "badge-goal",
+      "description": "Goal completed badge icon",
+      "imageUrl": "https://picsum.photos/seed/badge3/200/200",
+      "imageHint": "trophy success"
+    }
+  ]
+}
